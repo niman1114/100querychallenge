@@ -33,4 +33,4 @@
 | 2026-12-01〜02 | S-029 | ✅ 正解（2日がかり） | `WITH` で段階を分ける。`RANK() OVER (PARTITION BY store_cd ORDER BY cnt DESC)` で店ごとの順位、`WHERE rnk = 1` |
 | 2026-12-02 | S-030 | ✅ 正解（3回目） | 分散は `VAR_SAMP`（標本）/ `VAR_POP`（母、模範解答）。集計後の `ORDER BY` は集計結果の列で |
 
-次の問題: **S-031**（次回）
+次回: **復習日**（`GROUP BY` 後の `ORDER BY`、`HAVING`、`WITH` を練習問題3問で）→ その次から **S-031**
