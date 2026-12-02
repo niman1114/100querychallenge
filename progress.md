@@ -30,6 +30,6 @@
 | 2026-12-01 | S-026 | ✅ 正解（3回目） | 集計後の絞り込みは `HAVING`。`HAVING` では `AS` の名前は使えず、集計式をそのまま書く |
 | 2026-12-01 | S-027 | ✅ 正解（3回目） | 平均は `AVG`。`ORDER BY` では `AS` の名前が使える |
 | 2026-12-01 | S-028 | ✅ 正解（2回目） | 中央値は `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY 列)`。集計後の `ORDER BY` は集計結果の列で |
-| 2026-12-01 | S-029 | 🟡 途中 | 1段階目（店×商品ごとの件数）まで。`MAX(COUNT())` の入れ子は不可。次回は `WITH` と `PARTITION BY` で2段階目 |
+| 2026-12-01〜02 | S-029 | ✅ 正解（2日がかり） | `WITH` で段階を分ける。`RANK() OVER (PARTITION BY store_cd ORDER BY cnt DESC)` で店ごとの順位、`WHERE rnk = 1` |
 
-次の問題: **S-029 の2段階目**（`answers/S-029_wip.sql` の続き）
+次の問題: **S-030**
