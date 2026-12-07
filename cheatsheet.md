@@ -52,6 +52,7 @@
 | `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY 列)` | 中央値 |
 | `MODE() WITHIN GROUP (ORDER BY 列)` | 最頻値（同数1位は1つだけ） |
 | `VAR_POP` / `VAR_SAMP` | 分散（母 / 標本） |
+| `STDDEV_POP` / `STDDEV_SAMP` | 標準偏差（母 / 標本）＝分散の平方根 |
 
 集計関数の中に集計関数は書けない（`MAX(COUNT(...))` は不可）→ `WITH` で段階を分ける。
 
