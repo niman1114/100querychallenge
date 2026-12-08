@@ -84,6 +84,18 @@ SELECT * FROM step2 WHERE rnk = 1
 
 同じ `SELECT` で付けた名前（`rnk`）を `WHERE` で使いたいときは、1段外に出す。
 
+## 表をつなぐ（JOIN）
+
+```sql
+SELECT receipt.*, store.store_name
+FROM receipt
+INNER JOIN store ON receipt.store_cd = store.store_cd
+```
+
+- `INNER JOIN` の後ろは**表の名前**、`ON` の後ろは**つなぐ条件**（`A.列 = B.列`）
+- `表名.列名` で、どちらの表の列かをはっきりさせる。`表名.*` はその表の全列
+- 内部結合（`INNER JOIN`）は、両方の表に相手がいる行だけが残る
+
 ## テーブルと列の一覧
 
 | テーブル | 列 |
