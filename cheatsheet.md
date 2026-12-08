@@ -84,6 +84,20 @@ SELECT * FROM step2 WHERE rnk = 1
 
 同じ `SELECT` で付けた名前（`rnk`）を `WHERE` で使いたいときは、1段外に出す。
 
+## テーブルと列の一覧
+
+| テーブル | 列 |
+|---|---|
+| `receipt`（レシート明細） | sales_ymd, sales_epoch, **store_cd**, receipt_no, receipt_sub_no, **customer_id**, **product_cd**, quantity, amount |
+| `store`（店舗） | **store_cd**, store_name, prefecture_cd, prefecture, address, address_kana, tel_no, longitude, latitude, floor_area |
+| `customer`（顧客） | **customer_id**, customer_name, gender_cd, gender, birth_day, age, postal_cd, address, application_store_cd, application_date, status_cd |
+| `product`（商品） | **product_cd**, category_major_cd, category_medium_cd, **category_small_cd**, unit_price, unit_cost |
+| `category`（カテゴリ） | category_major_cd, category_major_name, category_medium_cd, category_medium_name, **category_small_cd**, category_small_name |
+| `geocode`（郵便番号と緯度経度） | postal_cd, prefecture, city, town, street, address, full_address, longitude, latitude |
+
+太字は、ほかの表とつなぐときによく使う列（同じ名前の列どうしでつなぐ）。
+列を確かめたいときは `SELECT * FROM 表名 LIMIT 3` で中身を見る。
+
 ## データの豆知識
 
 - `receipt.sales_ymd` は整数（`20181103`）。`MAX`/`MIN` で新旧が分かる
