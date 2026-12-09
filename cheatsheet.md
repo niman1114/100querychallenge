@@ -95,6 +95,8 @@ INNER JOIN store ON receipt.store_cd = store.store_cd
 - `INNER JOIN` の後ろは**表の名前**、`ON` の後ろは**つなぐ条件**（`A.列 = B.列`）
 - `表名.列名` で、どちらの表の列かをはっきりさせる。`表名.*` はその表の全列
 - 内部結合（`INNER JOIN`）は、両方の表に相手がいる行だけが残る
+- 左外部結合（`LEFT OUTER JOIN`、`OUTER` は省略可）は、`FROM` 側（左）の行を**全部残す**。相手がいない列は NULL
+- NULL を別の値に置き換える: `COALESCE(値, 0)`（例: `COALESCE(SUM(amount), 0)`）
 
 ## テーブルと列の一覧
 
