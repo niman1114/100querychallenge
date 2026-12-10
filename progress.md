@@ -42,5 +42,6 @@
 | 2026-12-08 | S-036 | ✅ 正解（4回目） | 結合は `FROM A INNER JOIN B ON A.列 = B.列`。`JOIN` の後は表名、`ON` の後は条件 |
 | 2026-12-09 | S-037 | ✅ 正解（2回目） | S-036と同じ形。つなぐ列は category_small_cd。つづり注意（INNER JOIN、_cd） |
 | 2026-12-09 | S-038 | ✅ 正解（2回目） | 相手がいない行も残すのは `LEFT OUTER JOIN`。NULL→0 は `COALESCE(SUM(...), 0)` |
+| 2026-12-10 | S-039 | ✅ 正解（2回目） | 日数は `COUNT(DISTINCT sales_ymd)`。両側を全部残すのは `FULL OUTER JOIN` |
 
-次の問題: **S-039**（次回）
+次の問題: **S-040**
