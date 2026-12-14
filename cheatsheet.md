@@ -63,7 +63,6 @@ RANK()       OVER (ORDER BY amount DESC)                       -- 全体の順�
 ROW_NUMBER() OVER (ORDER BY amount DESC)                       -- 通し番号（同点でも別）
 RANK()       OVER (PARTITION BY store_cd ORDER BY cnt DESC)    -- 店ごとの順位
 LAG(sum_amount)    OVER (ORDER BY sales_ymd)                   -- 1つ前の行の値（最初の行は NULL）
-LAG(sum_amount, 2) OVER (ORDER BY sales_ymd)                   -- 2つ前の行の値
 ```
 
 ## 段階を分ける（WITH）
