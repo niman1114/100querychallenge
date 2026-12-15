@@ -56,6 +56,22 @@
 
 集計関数の中に集計関数は書けない（`MAX(COUNT(...))` は不可）→ `WITH` で段階を分ける。
 
+## 条件で値を変える（CASE）とクロス集計
+
+```sql
+CASE WHEN 条件 THEN 値1 ELSE 値2 END            -- 条件が成り立てば値1、そうでなければ値2
+
+-- 縦に並んだ性別を横の列にする（クロス集計）
+SELECT era,
+       SUM(CASE WHEN gender_cd = '1' THEN amount ELSE 0 END) AS female,
+       SUM(CASE WHEN gender_cd = '0' THEN amount ELSE 0 END) AS male
+FROM ...
+GROUP BY era
+```
+
+- 年代（10歳刻み）: `FLOOR(age / 10) * 10`
+- PostgreSQL では `GROUP BY` でも `AS` の名前が使える。ただし表の列と同じ名前だと、表の列が優先される
+
 ## ウィンドウ関数（行を減らさずに列を足す）
 
 ```sql
