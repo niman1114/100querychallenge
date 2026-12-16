@@ -69,6 +69,8 @@ FROM ...
 GROUP BY era
 ```
 
+- 横持ち→縦持ち: 列ごとに `SELECT era, female AS amount, '01' AS gender_cd FROM ...` を作り、`UNION ALL` で縦に積む
+- `UNION ALL` は列の数と順番をそろえる。`ORDER BY` は全体の最後に1回だけ
 - 年代（10歳刻み）: `FLOOR(age / 10) * 10`
 - PostgreSQL では `GROUP BY` でも `AS` の名前が使える。ただし表の列と同じ名前だと、表の列が優先される
 

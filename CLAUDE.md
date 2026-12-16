@@ -5,7 +5,8 @@
 ## セッション開始時
 1. `bash setup.sh` でDB `dsdojo_db` を作る（`su postgres -c 'psql -d dsdojo_db'` で接続）
 2. `progress.md` の「次の問題」から再開する
-3. 問題文は `/tmp/100knocks/upstream/preprocess_knock_SQL_Colab.ipynb` から取る
+3. S-044 を解き直すときは、`answers/S-043.sql` の結果を `CREATE TABLE sales_summary AS ...` で表にしておく
+4. 問題文は `/tmp/100knocks/upstream/preprocess_knock_SQL_Colab.ipynb` から取る
 
 ## 1問の流れ
 - 問題は1問ずつ出す。ユーザーのSQLを実際に実行して結果を見せる
