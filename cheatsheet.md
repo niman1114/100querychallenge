@@ -134,6 +134,15 @@ INNER JOIN store ON receipt.store_cd = store.store_cd
 太字は、ほかの表とつなぐときによく使う列（同じ名前の列どうしでつなぐ）。
 列を確かめたいときは `SELECT * FROM 表名 LIMIT 3` で中身を見る。
 
+## 型の変換（日付と文字列）
+
+| やりたいこと | 書き方 | 書式の意味 |
+|---|---|---|
+| 日付 → 文字列 | `TO_CHAR(birth_day, 'YYYYMMDD')` | 変換**後**の形 |
+| 文字列 → 日付 | `TO_DATE(application_date, 'YYYYMMDD')` | 変換**前**の形 |
+
+書式: `YYYY`=年、`MM`=月、`DD`=日。間に `/` や `年` などの文字を入れられる。
+
 ## データの豆知識
 
 - `receipt.sales_ymd` は整数（`20181103`）。`MAX`/`MIN` で新旧が分かる
