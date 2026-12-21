@@ -143,6 +143,8 @@ INNER JOIN store ON receipt.store_cd = store.store_cd
 
 書式: `YYYY`=年、`MM`=月、`DD`=日。間に `/` や `年` などの文字を入れられる。
 
+UNIX秒 → 日付: `CAST(TO_TIMESTAMP(sales_epoch) AS DATE)`（`::` だけでは計算できないので関数が必要）
+
 型を変える（キャスト）: `値::text`、`CAST(値 AS text)`。数値の `sales_ymd` は `TO_DATE(sales_ymd::text, 'YYYYMMDD')`
 
 ## データの豆知識
