@@ -143,6 +143,8 @@ INNER JOIN store ON receipt.store_cd = store.store_cd
 
 書式: `YYYY`=年、`MM`=月、`DD`=日。間に `/` や `年` などの文字を入れられる。
 
+型を変える（キャスト）: `値::text`、`CAST(値 AS text)`。数値の `sales_ymd` は `TO_DATE(sales_ymd::text, 'YYYYMMDD')`
+
 ## データの豆知識
 
 - `receipt.sales_ymd` は整数（`20181103`）。`MAX`/`MIN` で新旧が分かる
