@@ -146,6 +146,8 @@ INNER JOIN store ON receipt.store_cd = store.store_cd
 日付から年・月・日を取り出す: `EXTRACT(YEAR FROM 日付)`（数値）、`TO_CHAR(日付, 'YYYY')`（文字列）
 日付を年初・月初に切り捨てる: `DATE_TRUNC('YEAR', 日付)` → `2018-01-01 00:00:00`
 
+文字列の先頭n文字: `LEFT(文字列, n)`（例: `LEFT(postal_cd, 3)` → `'259'`）
+
 UNIX秒 → 日付: `CAST(TO_TIMESTAMP(sales_epoch) AS DATE)`（`::` だけでは計算できないので関数が必要）
 
 型を変える（キャスト）: `値::text`、`CAST(値 AS text)`。数値の `sales_ymd` は `TO_DATE(sales_ymd::text, 'YYYYMMDD')`
